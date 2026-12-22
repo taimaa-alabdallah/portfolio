@@ -31,12 +31,12 @@ function Experience() {
                             <span
                                 aria-hidden="true"
                                 className="
-                  absolute -left-[33px] top-8
+                  absolute -left-8.25 top-8
                   h-4 w-4 rounded-full
                   border-4 border-slate-950
                   bg-teal-400
                   ring-2 ring-teal-400
-                  md:-left-[49px]
+                  md:-left-12.25
                 "
                             />
 
