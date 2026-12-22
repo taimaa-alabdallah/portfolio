@@ -102,7 +102,7 @@ function Contact() {
                             Send a Message
                         </h3>
 
-                        <ContactForm email={contactInfo.email} />
+                        <ContactForm />
                     </div>
                 </div>
             </div>
