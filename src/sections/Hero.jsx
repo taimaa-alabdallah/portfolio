@@ -1,34 +1,41 @@
+import HeroImg from "../assets/images/hero-img.jpg";
 import { ArrowRight, Download } from "lucide-react";
+
+const technologies = ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS"];
 
 function Hero() {
     return (
         <section
             id="home"
-            className="flex min-h-[calc(100vh-80px)] items-center bg-slate-950 py-16"
+            className="flex min-h-[calc(100vh-80px)] items-center overflow-hidden bg-background py-16 sm:py-20"
         >
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2">
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
                 {/* Hero Content */}
-                <div className="space-y-6">
+                <div className="space-y-7">
                     {/* Availability */}
-                    <div className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-2">
-                        <span className="h-2 w-2 rounded-full bg-teal-400" />
-                        <span className="text-sm font-medium text-teal-400">
+                    <div className="inline-flex items-center gap-2.5 rounded-full border border-secondary bg-secondary/50 px-4 py-2">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                        <span className="text-sm font-medium text-foreground">
                             Available for work
                         </span>
                     </div>
 
                     {/* Heading */}
-                    <div className="space-y-3">
-                        <p className="text-xl text-slate-300">Hi, I'm Taimaa</p>
+                    <div className="space-y-4">
+                        <p className="text-lg font-medium text-muted sm:text-xl">
+                            Hello, I'm Taimaa
+                        </p>
 
-                        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            Front-End{" "}
-                            <span className="text-teal-400">Developer</span>
+                        <h1 className="max-w-2xl text-5xl font-bold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                            Front-End
+                            <span className="mt-1 block font-heading font-medium italic text-primary-dark">
+                                Developer.
+                            </span>
                         </h1>
                     </div>
 
                     {/* Description */}
-                    <p className="max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+                    <p className="max-w-xl text-base leading-8 text-muted sm:text-lg">
                         I build responsive, modern, and user-friendly web
                         applications using React.js, JavaScript, and Tailwind
                         CSS. I enjoy turning designs into functional web
@@ -36,112 +43,72 @@ function Hero() {
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-wrap gap-4">
+                    <div className="flex flex-wrap gap-4 pt-2">
                         <a
                             href="#projects"
-                            className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-teal-600"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-dark px-6 py-3.5 font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:bg-primary-dark/90"
                         >
                             View Projects
-                            <ArrowRight size={20} />
+                            <ArrowRight size={19} />
                         </a>
 
                         <a
                             href={`${import.meta.env.BASE_URL}cv.pdf`}
                             download="Taimaa-CV.pdf"
-                            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-6 py-3 font-semibold text-white transition-colors hover:border-teal-400 hover:text-teal-400"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 font-semibold text-foreground transition-all duration-200 hover:-translate-y-1 hover:border-primary-dark hover:text-primary-dark"
                         >
                             Download CV
-                            <Download size={20} />
+                            <Download size={19} />
                         </a>
                     </div>
 
-                    {/* Main Technologies */}
-                    <div className="flex flex-wrap gap-2 pt-2">
-                        {["HTML", "CSS", "JavaScript", "React", "Tailwind"].map(
-                            (tech) => (
+                    {/* Technologies */}
+                    <div className="space-y-3 pt-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                            Technologies I work with
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                            {technologies.map((tech, index) => (
                                 <span
                                     key={tech}
-                                    className="rounded-md bg-slate-800 px-3 py-1 text-sm text-slate-300"
+                                    className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-transform duration-200 hover:-translate-y-1 ${
+                                        index % 2 === 0
+                                            ? "border-primary/20 bg-primary/10 text-primary-dark"
+                                            : "border-secondary bg-secondary/60 text-foreground"
+                                    }`}
                                 >
                                     {tech}
                                 </span>
-                            ),
-                        )}
+                            ))}
+                        </div>
                     </div>
                 </div>
 
-                {/* Code Card */}
-                <div className="flex justify-center lg:justify-end">
-                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl shadow-teal-500/10">
-                        {/* Window Header */}
-                        <div className="flex items-center gap-2 border-b border-slate-700 bg-slate-800 px-5 py-4">
-                            <span className="h-3 w-3 rounded-full bg-red-400" />
-                            <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                            <span className="h-3 w-3 rounded-full bg-green-400" />
+                {/* Hero Image */}
+                <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:justify-end">
+                    {/* Decorative Background */}
+                    <div
+                        aria-hidden="true"
+                        className="absolute right-0 top-8 h-64 w-64 rounded-full bg-primary/20 blur-3xl sm:h-80 sm:w-80"
+                    />
 
-                            <span className="ml-3 text-sm text-slate-400">
-                                developer.js
-                            </span>
-                        </div>
+                    <div
+                        aria-hidden="true"
+                        className="absolute bottom-4 left-0 h-40 w-40 rounded-full bg-secondary blur-2xl"
+                    />
 
-                        {/* Code Content */}
-                        <div className="overflow-x-auto p-5 sm:p-7">
-                            <pre className="font-mono text-sm leading-8 sm:text-base">
-                                <code>
-                                    <span className="text-purple-400">
-                                        const
-                                    </span>
-                                    {" developer = "}
-                                    <span className="text-white">{"{"}</span>
-                                    {"\n"}
-                                    {"  "}
-                                    <span className="text-teal-300">name</span>
-                                    {": "}
-                                    <span className="text-amber-300">
-                                        "Taimaa"
-                                    </span>
-                                    {",\n"}
-                                    {"  "}
-                                    <span className="text-teal-300">role</span>
-                                    {": "}
-                                    <span className="text-amber-300">
-                                        "Front-End Developer"
-                                    </span>
-                                    {",\n"}
-                                    {"  "}
-                                    <span className="text-teal-300">
-                                        skills
-                                    </span>
-                                    {": [\n"}
-                                    {"    "}
-                                    <span className="text-amber-300">
-                                        "JavaScript"
-                                    </span>
-                                    {",\n"}
-                                    {"    "}
-                                    <span className="text-amber-300">
-                                        "React"
-                                    </span>
-                                    {",\n"}
-                                    {"    "}
-                                    <span className="text-amber-300">
-                                        "Tailwind CSS"
-                                    </span>
-                                    {"\n  ],\n"}
-                                    {"  "}
-                                    <span className="text-teal-300">
-                                        learning
-                                    </span>
-                                    {": "}
-                                    <span className="text-amber-300">
-                                        "Machine Learning"
-                                    </span>
-                                    {"\n"}
-                                    <span className="text-white">{"};"}</span>
-                                </code>
-                            </pre>
-                        </div>
+                    {/* Image Container */}
+                    <div className="relative w-full overflow-hidden rounded-4xl border border-white bg-white p-3 shadow-xl shadow-primary/10 transition-transform duration-300 hover:-translate-y-1">
+                        <img
+                            src={HeroImg}
+                            alt="Portfolio hero visual"
+                            className="aspect-4/5 w-full rounded-3xl object-cover"
+                        />
                     </div>
+
+                    {/* Decorative Element */}
+                    <div className="absolute -bottom-5 -left-4 z-0 h-20 w-20 rounded-2xl border border-primary/30 bg-primary/10" />
                 </div>
             </div>
         </section>

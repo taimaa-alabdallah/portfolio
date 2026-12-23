@@ -32,6 +32,6 @@ export const skillCategories = [
         title: "Additional Technologies",
         description: "Technologies I am exploring",
         icon: BookOpen,
-        skills: ["Next.js", "TypeScript", "Python", "PostgreSQL"],
+        skills: ["Next.js", "TypeScript"],
     },
 ];

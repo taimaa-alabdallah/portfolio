@@ -52,23 +52,28 @@ function Navbar() {
     }, []);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/95 backdrop-blur-md">
+        <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-xl">
             <nav
                 aria-label="Main navigation"
-                className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6"
+                className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10"
             >
                 {/* Logo */}
                 <a
                     href="#home"
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-2 text-2xl font-bold text-white"
+                    className="group flex items-center gap-2.5"
                 >
-                    <Code2 className="h-8 w-8 text-teal-400" />
-                    <span>Taimaa</span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-primary-dark transition-transform duration-200 group-hover:scale-105">
+                        <Code2 className="h-5 w-5" />
+                    </span>
+
+                    <span className="text-xl font-bold tracking-tight text-foreground">
+                        Taimaa<span className="text-primary-dark">.</span>
+                    </span>
                 </a>
 
                 {/* Desktop Navigation */}
-                <ul className="hidden items-center gap-7 lg:flex">
+                <ul className="hidden items-center gap-2 lg:flex">
                     {navLinks.map((link) => (
                         <li key={link.id}>
                             <a
@@ -78,10 +83,10 @@ function Navbar() {
                                         ? "location"
                                         : undefined
                                 }
-                                className={`text-sm font-medium transition-colors duration-200 ${
+                                className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
                                     activeSection === link.id
-                                        ? "text-teal-400"
-                                        : "text-slate-300 hover:text-teal-400"
+                                        ? "bg-primary/20 text-primary-dark"
+                                        : "text-muted hover:bg-primary/10 hover:text-primary-dark"
                                 }`}
                             >
                                 {link.name}
@@ -97,12 +102,12 @@ function Navbar() {
                     aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMenuOpen}
                     aria-controls="mobile-menu"
-                    className="rounded-lg p-2 text-white hover:bg-slate-800 lg:hidden"
+                    className="rounded-xl border border-border p-2.5 text-foreground transition-colors duration-200 hover:bg-primary/15 hover:text-primary-dark lg:hidden"
                 >
                     {isMenuOpen ? (
-                        <X className="h-6 w-6" />
+                        <X className="h-5 w-5" />
                     ) : (
-                        <Menu className="h-6 w-6" />
+                        <Menu className="h-5 w-5" />
                     )}
                 </button>
             </nav>
@@ -111,7 +116,7 @@ function Navbar() {
             {isMenuOpen && (
                 <ul
                     id="mobile-menu"
-                    className="space-y-1 border-t border-slate-800 px-6 py-4 lg:hidden"
+                    className="space-y-1 border-t border-border/70 bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden"
                 >
                     {navLinks.map((link) => (
                         <li key={link.id}>
@@ -123,10 +128,10 @@ function Navbar() {
                                         ? "location"
                                         : undefined
                                 }
-                                className={`block rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
+                                className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
                                     activeSection === link.id
-                                        ? "bg-slate-800 text-teal-400"
-                                        : "text-slate-300 hover:bg-slate-800 hover:text-teal-400"
+                                        ? "bg-primary/20 text-primary-dark"
+                                        : "text-muted hover:bg-primary/10 hover:text-primary-dark"
                                 }`}
                             >
                                 {link.name}

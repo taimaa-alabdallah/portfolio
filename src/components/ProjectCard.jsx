@@ -1,51 +1,60 @@
+
+import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index = 0 }) {
     const { title, description, image, technologies, github, live } = project;
 
     return (
-        <article
-            className="
-        group flex h-full flex-col overflow-hidden
-        rounded-2xl border border-slate-800
-        bg-slate-900 transition-all duration-300
-        hover:-translate-y-2 hover:border-teal-400/50
-        hover:shadow-xl hover:shadow-teal-400/5
-      "
+        <motion.article
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+                duration: 0.65,
+                delay: index * 0.15,
+                ease: "easeOut",
+            }}
+            whileHover={{ y: -7 }}
+            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-white shadow-sm shadow-black/2 transition-shadow duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
         >
             {/* Project Image */}
-            <div className="aspect-video overflow-hidden bg-slate-800">
+            <div className="relative aspect-video overflow-hidden bg-secondary/30">
                 <img
                     src={image}
                     alt={`${title} project preview`}
                     loading="lazy"
-                    className="
-            h-full w-full object-cover
-            transition-transform duration-500
-            group-hover:scale-105
-          "
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
+
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
 
             {/* Project Content */}
-            <div className="flex flex-1 flex-col gap-4 p-6">
-                <h3 className="text-xl font-bold text-white">{title}</h3>
+            <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
 
-                <p className="text-sm leading-relaxed text-slate-400">
-                    {description}
-                </p>
+                {/* Title and Description */}
+                <div className="space-y-3">
+                    <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                        {title}
+                    </h3>
+
+                    <p className="text-sm leading-7 text-muted sm:text-base">
+                        {description}
+                    </p>
+                </div>
 
                 {/* Technologies */}
                 <div className="flex flex-wrap gap-2">
-                    {technologies.map((tech) => (
+                    {technologies.map((tech, index) => (
                         <span
                             key={tech}
-                            className="
-                rounded-full border border-teal-400/20
-                bg-teal-400/10 px-3 py-1
-                text-xs font-medium text-teal-400
-              "
+                            className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                                index % 2 === 0
+                                    ? "border-primary/20 bg-primary/10 text-primary-dark"
+                                    : "border-secondary bg-secondary/50 text-foreground"
+                            }`}
                         >
                             {tech}
                         </span>
@@ -54,19 +63,17 @@ function ProjectCard({ project }) {
 
                 {/* Project Links */}
                 {(github || live) && (
-                    <div className="mt-auto flex flex-wrap gap-4 pt-2">
+                    <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-border pt-5">
+
                         {github && (
                             <a
                                 href={github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="
-                  inline-flex items-center gap-2
-                  text-sm font-medium text-slate-300
-                  transition-colors hover:text-teal-400
-                "
+                                aria-label={`View ${title} source code on GitHub`}
+                                className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary-dark"
                             >
-                                <FaGithub size={18} />
+                                <FaGithub size={17} />
                                 GitHub
                             </a>
                         )}
@@ -76,20 +83,17 @@ function ProjectCard({ project }) {
                                 href={live}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="
-                  inline-flex items-center gap-2
-                  text-sm font-medium text-slate-300
-                  transition-colors hover:text-teal-400
-                "
+                                aria-label={`View ${title} live demo`}
+                                className="inline-flex items-center gap-2 rounded-xl bg-primary-dark px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-dark/90"
                             >
-                                <ExternalLink size={18} />
                                 Live Demo
+                                <ExternalLink size={16} />
                             </a>
                         )}
                     </div>
                 )}
             </div>
-        </article>
+        </motion.article>
     );
 }
 

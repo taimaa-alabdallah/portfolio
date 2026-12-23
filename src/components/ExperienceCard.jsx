@@ -1,4 +1,10 @@
-import { BriefcaseBusiness, CalendarDays, MapPin } from "lucide-react";
+
+import {
+    BriefcaseBusiness,
+    CalendarDays,
+    MapPin,
+} from "lucide-react";
+import { motion } from "motion/react";
 
 function ExperienceCard({ experience }) {
     const {
@@ -13,45 +19,47 @@ function ExperienceCard({ experience }) {
     } = experience;
 
     return (
-        <article
+        <motion.article
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.25 }}
             className="
-        rounded-2xl border border-slate-800
-        bg-slate-900 p-6
-        transition-all duration-300
-        hover:border-teal-400/50
-        md:p-8
-      "
+                rounded-2xl border border-border
+                bg-white p-6 shadow-sm
+                transition-colors duration-300
+                hover:border-primary/50
+                hover:shadow-md
+                md:p-8
+            "
         >
             {/* Header */}
             <div
                 className="
-          flex flex-col gap-4
-          sm:flex-row sm:items-start
-          sm:justify-between
-        "
+                    flex flex-col gap-4
+                    sm:flex-row sm:items-start
+                    sm:justify-between
+                "
             >
                 <div>
-                    <h3 className="text-xl font-bold text-white">{title}</h3>
+                    <h3 className="font-heading text-xl font-semibold text-foreground">
+                        {title}
+                    </h3>
 
-                    <div
-                        className="
-              mt-2 flex items-center gap-2
-              text-teal-400
-            "
-                    >
+                    <div className="mt-2 flex items-center gap-2 text-primary-dark">
                         <BriefcaseBusiness size={18} />
 
-                        <span className="font-medium">{company}</span>
+                        <span className="font-medium">
+                            {company}
+                        </span>
                     </div>
                 </div>
 
                 <span
                     className="
-            self-start rounded-full
-            border border-teal-400/20
-            bg-teal-400/10 px-3 py-1
-            text-xs font-medium text-teal-400
-          "
+                        self-start rounded-full
+                        border border-primary/20
+                        bg-primary/10 px-3 py-1
+                        text-xs font-medium text-primary-dark
+                    "
                 >
                     {type}
                 </span>
@@ -60,9 +68,9 @@ function ExperienceCard({ experience }) {
             {/* Duration and Location */}
             <div
                 className="
-          mt-4 flex flex-wrap gap-4
-          text-sm text-slate-400
-        "
+                    mt-4 flex flex-wrap gap-4
+                    text-sm text-muted
+                "
             >
                 <div className="flex items-center gap-2">
                     <CalendarDays size={16} />
@@ -78,23 +86,18 @@ function ExperienceCard({ experience }) {
             </div>
 
             {/* Description */}
-            <p
-                className="
-          mt-5 text-sm leading-relaxed
-          text-slate-300
-        "
-            >
+            <p className="mt-5 text-sm leading-relaxed text-muted">
                 {description}
             </p>
 
             {/* Responsibilities */}
             <ul
                 className="
-          mt-4 list-disc space-y-2
-          pl-5 text-sm leading-relaxed
-          text-slate-400
-          marker:text-teal-400
-        "
+                    mt-4 list-disc space-y-2
+                    pl-5 text-sm leading-relaxed
+                    text-foreground/75
+                    marker:text-primary-dark
+                "
             >
                 {responsibilities.map((item) => (
                     <li key={item}>{item}</li>
@@ -108,18 +111,17 @@ function ExperienceCard({ experience }) {
                         <span
                             key={tech}
                             className="
-                rounded-full border
-                border-slate-700 bg-slate-800
-                px-3 py-1 text-xs
-                font-medium text-slate-300
-              "
+                                rounded-full border border-border
+                                bg-background px-3 py-1
+                                text-xs font-medium text-muted
+                            "
                         >
                             {tech}
                         </span>
                     ))}
                 </div>
             )}
-        </article>
+        </motion.article>
     );
 }
 

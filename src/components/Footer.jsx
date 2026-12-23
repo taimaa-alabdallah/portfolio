@@ -1,4 +1,4 @@
-import { Mail, ArrowUp } from "lucide-react";
+import { Mail, Code2 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 import { contactInfo } from "../data/contact";
@@ -16,43 +16,33 @@ function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer
-            className="
-        border-t border-slate-800
-        bg-slate-900 text-slate-400
-      "
-        >
-            <div
-                className="
-          mx-auto max-w-7xl
-          px-4 py-12 sm:px-6 lg:px-8
-        "
-            >
+        <footer className="border-t border-border bg-background text-muted">
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
                 {/* Main Footer Content */}
-                <div
-                    className="
-            grid grid-cols-1 gap-10
-            md:grid-cols-3
-          "
-                >
+                <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
                     {/* Brand */}
                     <div>
                         <a
                             href="#home"
                             className="
-                text-2xl font-bold text-white
-                transition-colors hover:text-teal-400
-              "
+                                inline-flex items-center gap-2
+                                font-heading text-2xl font-semibold
+                                text-foreground transition-colors
+                                hover:text-primary-dark
+                            "
                         >
-                            My<span className="text-teal-400">Portfolio</span>
+                            <span
+                                className="
+                                flex h-9 w-9 items-center justify-center
+                                rounded-xl bg-primary/20 text-primary-dark
+                            "
+                            >
+                                <Code2 size={21} />
+                            </span>
+                            Taimaa<span className="text-primary-dark">.</span>
                         </a>
 
-                        <p
-                            className="
-                mt-3 max-w-sm text-sm
-                leading-relaxed
-              "
-                        >
+                        <p className="mt-4 max-w-sm text-sm leading-relaxed">
                             Front-End Developer passionate about building
                             responsive, modern, and user-friendly web
                             applications.
@@ -61,28 +51,22 @@ function Footer() {
 
                     {/* Navigation Links */}
                     <div>
-                        <h3
-                            className="
-                mb-4 text-lg font-semibold
-                text-white
-              "
-                        >
+                        <h3 className="mb-5 font-semibold text-foreground">
                             Quick Links
                         </h3>
 
                         <nav
                             aria-label="Footer navigation"
-                            className="flex flex-col gap-2"
+                            className="grid grid-cols-2 gap-x-6 gap-y-3"
                         >
                             {footerLinks.map((link) => (
                                 <a
                                     key={link.href}
                                     href={link.href}
                                     className="
-                    w-fit text-sm
-                    transition-colors
-                    hover:text-teal-400
-                  "
+                                        w-fit text-sm transition-colors
+                                        hover:text-primary-dark
+                                    "
                                 >
                                     {link.label}
                                 </a>
@@ -92,14 +76,13 @@ function Footer() {
 
                     {/* Social Links */}
                     <div>
-                        <h3
-                            className="
-                mb-4 text-lg font-semibold
-                text-white
-              "
-                        >
+                        <h3 className="mb-5 font-semibold text-foreground">
                             Connect With Me
                         </h3>
+
+                        <p className="mb-4 text-sm leading-relaxed">
+                            Feel free to connect with me or send me an email.
+                        </p>
 
                         <div className="flex items-center gap-3">
                             <a
@@ -108,14 +91,14 @@ function Footer() {
                                 rel="noopener noreferrer"
                                 aria-label="GitHub profile"
                                 className="
-                  flex h-10 w-10 items-center
-                  justify-center rounded-lg
-                  border border-slate-700
-                  bg-slate-800 text-slate-300
-                  transition-colors
-                  hover:border-teal-400
-                  hover:text-teal-400
-                "
+                                    flex h-11 w-11 items-center
+                                    justify-center rounded-xl
+                                    border border-border bg-white
+                                    text-foreground transition-all
+                                    hover:-translate-y-1
+                                    hover:border-primary
+                                    hover:text-primary-dark
+                                "
                             >
                                 <FaGithub size={20} />
                             </a>
@@ -124,14 +107,14 @@ function Footer() {
                                 href={`mailto:${contactInfo.email}`}
                                 aria-label="Send me an email"
                                 className="
-                  flex h-10 w-10 items-center
-                  justify-center rounded-lg
-                  border border-slate-700
-                  bg-slate-800 text-slate-300
-                  transition-colors
-                  hover:border-teal-400
-                  hover:text-teal-400
-                "
+                                    flex h-11 w-11 items-center
+                                    justify-center rounded-xl
+                                    border border-border bg-white
+                                    text-foreground transition-all
+                                    hover:-translate-y-1
+                                    hover:border-primary
+                                    hover:text-primary-dark
+                                "
                             >
                                 <Mail size={20} />
                             </a>
@@ -141,28 +124,11 @@ function Footer() {
 
                 {/* Copyright */}
                 <div
-                    className="
-            mt-10 flex flex-col items-center
-            justify-between gap-4
-            border-t border-slate-800 pt-6
-            sm:flex-row
-          "
+                    className="mt-12 border-t border-border pt-6"
                 >
                     <p className="text-center text-sm">
-                        © {currentYear} My Portfolio. All rights reserved.
+                        © {currentYear} Taimaa. All rights reserved.
                     </p>
-
-                    <a
-                        href="#home"
-                        className="
-              inline-flex items-center gap-2
-              text-sm transition-colors
-              hover:text-teal-400
-            "
-                    >
-                        Back to top
-                        <ArrowUp size={16} />
-                    </a>
                 </div>
             </div>
         </footer>

@@ -1,37 +1,76 @@
-function SkillCard({ icon: Icon, title, description, skills }) {
+import { motion } from "motion/react";
+
+const cardThemes = {
+    frontend: {
+        icon: "bg-[#E8E2F3] text-[#8F7BB5]",
+        chip: "bg-[#F3EFF9] border-[#E8E2F3]",
+    },
+    styling: {
+        icon: "bg-[#DCECE7] text-[#628F7E]",
+        chip: "bg-[#EFF6F2] border-[#DCECE7]",
+    },
+    tools: {
+        icon: "bg-[#F5E5E0] text-[#B47E70]",
+        chip: "bg-[#FAF1EE] border-[#F5E5E0]",
+    },
+    additional: {
+        icon: "bg-[#F5EEDB] text-[#A18B54]",
+        chip: "bg-[#FAF6E9] border-[#F0E8D1]",
+    },
+};
+
+function SkillCard({ id, icon: Icon, title, description, skills, index = 0 }) {
+    const theme = cardThemes[id] || cardThemes.frontend;
+
     return (
-        <article className="group rounded-2xl border border-slate-700 bg-slate-900 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-400/60 hover:shadow-lg hover:shadow-teal-500/5 sm:p-8">
+        <motion.article
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+                duration: 0.6,
+                delay: index * 0.12,
+                ease: "easeOut",
+            }}
+            whileHover={{ y: -6 }}
+            className="group rounded-3xl border border-border bg-white p-6 shadow-sm shadow-black/2 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5 sm:p-8"
+        >
             {/* Category Header */}
-            <div className="mb-6 flex items-start gap-4">
+            <div className="mb-7 flex items-start gap-4">
                 {/* Category Icon */}
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-500/10 text-teal-400 transition-colors duration-300 group-hover:bg-teal-500/20">
-                    <Icon size={26} aria-hidden="true" />
+                <div
+                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 ${theme.icon}`}
+                >
+                    <Icon size={25} strokeWidth={1.8} aria-hidden="true" />
                 </div>
 
                 {/* Title and Description */}
-                <div>
-                    <h3 className="text-xl font-semibold text-white">
+                <div className="pt-1">
+                    <h3 className="text-xl font-bold text-foreground">
                         {title}
                     </h3>
 
-                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                    <p className="mt-1 text-sm leading-relaxed text-muted">
                         {description}
                     </p>
                 </div>
             </div>
 
             {/* Skills */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2.5">
                 {skills.map((skill) => (
                     <span
                         key={skill}
-                        className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-300"
+                        className={`rounded-xl border px-3.5 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:border-primary/40 ${theme.chip}`}
                     >
                         {skill}
                     </span>
                 ))}
             </div>
-        </article>
+
+            {/* Bottom Decoration */}
+            <div className="mt-7 h-1 w-12 rounded-full bg-primary/30 transition-all duration-300 group-hover:w-20 group-hover:bg-primary-dark/60" />
+        </motion.article>
     );
 }
 

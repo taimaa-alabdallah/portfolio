@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Send, LoaderCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { motion } from "motion/react";
 
 function ContactForm() {
     const [form, setForm] = useState({
@@ -41,8 +42,7 @@ function ContactForm() {
                     message: form.message,
                 },
                 {
-                    publicKey:
-                        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
                 },
             );
 
@@ -62,23 +62,22 @@ function ContactForm() {
     };
 
     const inputClass = `
-        w-full rounded-xl border border-slate-700
-        bg-slate-950 px-4 py-3 text-white
-        placeholder:text-slate-500
-        outline-none transition-colors
-        focus:border-teal-400 focus:ring-1
-        focus:ring-teal-400
+        w-full rounded-xl border border-border
+        bg-white px-4 py-3 text-foreground
+        placeholder:text-muted/60
+        outline-none transition-all duration-200
+        focus:border-primary-dark
+        focus:ring-2 focus:ring-primary/20
+        disabled:cursor-not-allowed disabled:opacity-60
     `;
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-5"
-        >
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            {/* Name */}
             <div>
                 <label
                     htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    className="mb-2 block text-sm font-medium text-foreground"
                 >
                     Your Name
                 </label>
@@ -97,10 +96,11 @@ function ContactForm() {
                 />
             </div>
 
+            {/* Email */}
             <div>
                 <label
                     htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    className="mb-2 block text-sm font-medium text-foreground"
                 >
                     Your Email
                 </label>
@@ -119,10 +119,11 @@ function ContactForm() {
                 />
             </div>
 
+            {/* Message */}
             <div>
                 <label
                     htmlFor="message"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    className="mb-2 block text-sm font-medium text-foreground"
                 >
                     Your Message
                 </label>
@@ -140,27 +141,29 @@ function ContactForm() {
                 />
             </div>
 
-            <button
+            {/* Submit Button */}
+            <motion.button
+                whileHover={!isLoading ? { y: -2 } : {}}
+                whileTap={!isLoading ? { scale: 0.98 } : {}}
                 type="submit"
                 disabled={isLoading}
                 className="
-                    inline-flex items-center justify-center gap-2
-                    rounded-xl bg-teal-400 px-6 py-3
-                    font-semibold text-slate-950
-                    transition-colors hover:bg-teal-300
+                    inline-flex w-full items-center
+                    justify-center gap-2 rounded-xl
+                    bg-primary px-6 py-3
+                    font-semibold text-foreground
+                    transition-colors duration-200
+                    hover:bg-primary/80
                     focus-visible:outline-2
                     focus-visible:outline-offset-4
-                    focus-visible:outline-teal-400
+                    focus-visible:outline-primary-dark
                     disabled:cursor-not-allowed
                     disabled:opacity-60
                 "
             >
                 {isLoading ? (
                     <>
-                        <LoaderCircle
-                            size={18}
-                            className="animate-spin"
-                        />
+                        <LoaderCircle size={18} className="animate-spin" />
                         Sending...
                     </>
                 ) : (
@@ -169,17 +172,18 @@ function ContactForm() {
                         Send Message
                     </>
                 )}
-            </button>
+            </motion.button>
 
+            {/* Status Messages */}
             <div aria-live="polite">
                 {status === "success" && (
-                    <p className="text-sm text-emerald-400">
+                    <p className="rounded-xl bg-secondary p-3 text-sm text-foreground">
                         Message sent successfully!
                     </p>
                 )}
 
                 {status === "error" && (
-                    <p className="text-sm text-red-400">
+                    <p className="rounded-xl bg-red-50 p-3 text-sm text-red-600">
                         Failed to send message. Please try again.
                     </p>
                 )}

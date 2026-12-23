@@ -11,7 +11,7 @@ import Contact from "./sections/Contact";
 
 function App() {
     return (
-        <div className="min-h-screen bg-slate-950 text-white">
+        <div className="min-h-screen">
             <Navbar />
 
             <main>
