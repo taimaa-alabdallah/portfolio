@@ -26,7 +26,7 @@ function Projects() {
                 </motion.p>
 
                 {/* Projects Grid */}
-                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2">
+                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {projects.map((project, index) => (
                         <ProjectCard
                             key={project.id}
