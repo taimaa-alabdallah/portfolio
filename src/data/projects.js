@@ -1,6 +1,6 @@
 import ecommerceImage from "../assets/images/ecommerce.png";
 import weatherImage from "../assets/images/weather-app.png";
-import nexoraImage from "../assets/nexora.png";
+import nexoraImage from "../assets/images/nexora.png";
 
 export const projects = [
     {
