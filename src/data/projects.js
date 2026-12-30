@@ -1,5 +1,6 @@
 import ecommerceImage from "../assets/images/ecommerce.png";
 import weatherImage from "../assets/images/weather-app.png";
+import nexoraImage from "../assets/nexora.png";
 
 export const projects = [
     {
@@ -22,6 +23,28 @@ export const projects = [
         technologies: ["React", "JavaScript", "Axios", "Open-Meteo API"],
         github: "https://github.com/taimaa-alabdallah/weather-app.git",
         live: "https://weather-app-pi-three-60.vercel.app",
+        featured: true,
+    },
+    {
+        id: 3,
+        title: "Nexora – SaaS Dashboard",
+        description:
+            "A modern SaaS dashboard for managing projects, tasks, and teams. Features dynamic analytics, interactive charts, Kanban task management, calendar views, and real-time activity tracking using Zustand and LocalStorage.",
+        image: nexoraImage,
+        technologies: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Zustand",
+            "React Router",
+            "Recharts",
+            "React Hook Form",
+            "Zod",
+            "DnD Kit",
+            "Vercel",
+        ],
+        github: "https://github.com/taimaa-alabdallah/nexora-dashboard",
+        live: "https://nexora-dashboard-gilt.vercel.app",
         featured: true,
     },
 ];
