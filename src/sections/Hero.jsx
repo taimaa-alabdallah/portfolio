@@ -53,8 +53,8 @@ function Hero() {
                         </a>
 
                         <a
-                            href={`${import.meta.env.BASE_URL}cv.pdf`}
-                            download="Taimaa-CV.pdf"
+                            href={`${import.meta.env.BASE_URL}Taimaa_Alabdallah_Frontend_Developer_CV.pdf`}
+                            download="Taimaa_Alabdallah_Frontend_Developer_CV.pdf"
                             className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 font-semibold text-foreground transition-all duration-200 hover:-translate-y-1 hover:border-primary-dark hover:text-primary-dark"
                         >
                             Download CV
